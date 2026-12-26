@@ -147,7 +147,7 @@ export function Navbar({ onOpenDemoModal, onSelectAiStudio }: NavbarProps) {
                   className="inline-flex items-center justify-center gap-2 rounded-full border border-[#E2E8F0] bg-[#F8F9FA] px-4 py-2.5 text-sm font-semibold text-[#0F172A]"
                 >
                   <Phone className="h-4 w-4 text-[#0052FF]" />
-                  <span>Call {CONTACT.phoneDisplay}</span>
+                  <span>Call Me Directly</span>
                 </a>
                 <button
                   type="button"

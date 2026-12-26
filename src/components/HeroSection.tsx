@@ -1,7 +1,6 @@
 import { useState, useEffect, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
-  Phone,
   ArrowRight,
   Sparkles,
   Play,
@@ -13,7 +12,7 @@ import {
   Activity,
   FileBarChart2,
 } from 'lucide-react'
-import { CONTACT, assetUrl } from '../config/contact'
+import { assetUrl } from '../config/contact'
 import { HERO_SLIDES } from '../data/walkthroughData'
 
 const SLIDE_DURATION_MS = 5500
@@ -86,27 +85,19 @@ export function HeroSection() {
             <span className="tabular font-semibold text-[#0F172A]">10 seconds</span>.
           </motion.p>
 
-          {/* Dual Conversion CTAs */}
+          {/* Primary Conversion CTA */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.24 }}
-            className="mt-9 flex flex-col items-center justify-center gap-3.5 sm:flex-row"
+            className="mt-9 flex items-center justify-center"
           >
             <a
               href="#book-demo"
-              className="group inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#0F172A] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_14px_32px_rgba(15,23,42,0.16)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0052FF] hover:shadow-[0_16px_36px_rgba(0,82,255,0.28)] sm:w-auto"
+              className="group inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#0F172A] px-8 py-3.5 text-sm font-semibold text-white shadow-[0_14px_32px_rgba(15,23,42,0.16)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0052FF] hover:shadow-[0_16px_36px_rgba(0,82,255,0.28)] sm:w-auto"
             >
               <span>Book a Free Demo</span>
               <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-            </a>
-
-            <a
-              href={CONTACT.phoneHref}
-              className="group inline-flex w-full items-center justify-center gap-2.5 rounded-full border border-[#CBD5E1] bg-white px-7 py-3.5 text-sm font-semibold text-[#0F172A] shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0052FF]/40 hover:bg-[#F8F9FA] sm:w-auto"
-            >
-              <Phone className="h-4 w-4 text-[#0052FF] transition-transform duration-200 group-hover:rotate-6" />
-              <span className="tabular">Call Directly: {CONTACT.phoneDisplay}</span>
             </a>
           </motion.div>
 

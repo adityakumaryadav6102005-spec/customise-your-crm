@@ -58,11 +58,9 @@ export function DemoSection() {
                     <Phone className="h-5 w-5" />
                   </div>
                   <div>
-                    <div className="text-xs font-semibold tracking-wide text-slate-400 uppercase">
-                      Call Me Directly
-                    </div>
-                    <div className="tabular mt-0.5 text-lg font-bold text-white">
-                      {CONTACT.phoneDisplay}
+                    <div className="text-base font-bold text-white">Call Me Directly</div>
+                    <div className="mt-0.5 text-xs text-slate-400">
+                      Tap to start a direct phone call
                     </div>
                   </div>
                 </div>
@@ -80,11 +78,9 @@ export function DemoSection() {
                     <MessageCircle className="h-5 w-5" />
                   </div>
                   <div>
-                    <div className="text-xs font-semibold tracking-wide text-slate-400 uppercase">
-                      Chat on WhatsApp
-                    </div>
-                    <div className="tabular mt-0.5 text-lg font-bold text-white">
-                      {CONTACT.phoneDisplay}
+                    <div className="text-base font-bold text-white">Chat on WhatsApp</div>
+                    <div className="mt-0.5 text-xs text-slate-400">
+                      Instant message &amp; live walkthrough link
                     </div>
                   </div>
                 </div>
@@ -100,11 +96,9 @@ export function DemoSection() {
                     <Mail className="h-5 w-5" />
                   </div>
                   <div className="min-w-0">
-                    <div className="text-xs font-semibold tracking-wide text-slate-400 uppercase">
-                      Email Directly
-                    </div>
-                    <div className="mt-0.5 truncate text-sm font-bold text-white sm:text-base">
-                      {CONTACT.email}
+                    <div className="text-base font-bold text-white">Email Directly</div>
+                    <div className="mt-0.5 text-xs text-slate-400">
+                      Send your agency details via email
                     </div>
                   </div>
                 </div>

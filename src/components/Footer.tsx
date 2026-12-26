@@ -37,10 +37,10 @@ export function Footer() {
           <div className="flex flex-wrap items-center gap-5">
             <a
               href={CONTACT.phoneHref}
-              className="tabular inline-flex items-center gap-1.5 transition-colors hover:text-white"
+              className="inline-flex items-center gap-1.5 transition-colors hover:text-white"
             >
               <Phone className="h-3.5 w-3.5 text-[#60A5FA]" />
-              <span>{CONTACT.phoneDisplay}</span>
+              <span>Call Me Directly</span>
             </a>
             <a
               href={CONTACT.whatsappHref}
@@ -49,14 +49,14 @@ export function Footer() {
               className="inline-flex items-center gap-1.5 transition-colors hover:text-white"
             >
               <MessageCircle className="h-3.5 w-3.5 text-emerald-400" />
-              <span>WhatsApp</span>
+              <span>Chat on WhatsApp</span>
             </a>
             <a
               href={CONTACT.emailHref}
               className="inline-flex items-center gap-1.5 transition-colors hover:text-white"
             >
               <Mail className="h-3.5 w-3.5 text-[#F59E0B]" />
-              <span>{CONTACT.email}</span>
+              <span>Email Directly</span>
             </a>
           </div>
         </div>

@@ -252,24 +252,26 @@ export function HeroSection() {
             </div>
 
             {/* Animated Visual Stage + Caption Bar */}
-            <div className="grid items-stretch lg:grid-cols-12">
-              <div className="relative aspect-[16/9] overflow-hidden bg-[#F8F9FA] lg:col-span-8">
-                <AnimatePresence mode="wait">
-                  <motion.img
-                    key={activeSlide.id}
-                    src={activeSlide.image}
-                    alt={activeSlide.imageAlt}
-                    initial={{ opacity: 0, scale: 1.025 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.985 }}
-                    transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                    className="h-full w-full object-cover"
-                  />
-                </AnimatePresence>
+            <div className="grid lg:grid-cols-12">
+              <div className="relative flex min-w-0 items-center justify-center overflow-hidden bg-[#F8F9FA] lg:col-span-8">
+                <div className="relative aspect-[16/9] w-full overflow-hidden">
+                  <AnimatePresence mode="wait">
+                    <motion.img
+                      key={activeSlide.id}
+                      src={activeSlide.image}
+                      alt={activeSlide.imageAlt}
+                      initial={{ opacity: 0, scale: 1.02 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.99 }}
+                      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                      className="h-full w-full object-cover"
+                    />
+                  </AnimatePresence>
+                </div>
               </div>
 
               {/* Right Narrative Panel inside Stage */}
-              <div className="flex flex-col justify-between border-t border-[#E2E8F0] bg-white p-6 sm:p-8 lg:col-span-4 lg:border-t-0 lg:border-l">
+              <div className="relative z-10 flex min-w-0 flex-col justify-between border-t border-[#E2E8F0] bg-white p-6 sm:p-8 lg:col-span-4 lg:border-t-0 lg:border-l">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeSlide.id}

@@ -78,7 +78,13 @@ export interface FeatureModule {
     detail: string
   }[]
   tags: string[]
-  interactiveWidget?: 'roles' | 'costing' | 'ai-rewrite' | 'proposal-tracker'
+  interactiveWidget?:
+    | 'roles'
+    | 'costing'
+    | 'ai-rewrite'
+    | 'proposal-tracker'
+    | 'activity-log'
+    | 'daily-report'
 }
 
 export const FEATURE_MODULES: FeatureModule[] = [
@@ -247,36 +253,102 @@ export const FEATURE_MODULES: FeatureModule[] = [
     interactiveWidget: 'proposal-tracker',
   },
   {
-    id: 'tasks-analytics',
+    id: 'activity-log',
     chapter: '06',
-    shortLabel: 'Follow-Ups & Reports',
-    badge: 'Disciplined Daily Execution',
-    title: 'Follow-Ups, Tasks & Team Analytics',
+    shortLabel: 'Activity Log',
+    badge: 'Complete Accountability',
+    title: 'Full Activity Log & Immutable Audit Trail',
     summary:
-      'Keep every consultant focused on high-intent callbacks while Admins and Team Leaders monitor daily momentum without chasing spreadsheets.',
-    image: assetUrl('images/hero-showcase.jpg'),
+      'Maintain total operational transparency across your entire agency—every lead remark, transfer, stage change, costing edit, and client approval is captured chronologically.',
+    image: assetUrl('images/activity-log.jpg'),
     imageAlt:
-      'Executive overview and itinerary studio showing tasks, daily reports, and sales team follow-up metrics',
-    mockupLabel: 'analytics.customiseyourcrm.app/daily',
-    mockupStatus: 'Daily Reports Synced',
+      'Chronological Activity Log and Audit Trail showing Lead Transfers, Remarks, Costing Edits, Proposal Views, and Quote Approvals',
+    mockupLabel: 'audit.customiseyourcrm.app/activity-log',
+    mockupStatus: 'Live Chronological Audit',
     highlights: [
       {
-        title: 'Lead-Linked Follow-Up Engine',
+        title: 'Every Lead Action Captured Automatically',
         detail:
-          'Every call, quote revision, and payment reminder links directly to its lead—cleanly filtered across Today, Upcoming, Overdue, and Completed queues.',
+          'Stage transitions, sales remarks, priority changes, costing & markup updates, and client conversions are logged automatically with exact timestamps and user attribution.',
       },
       {
-        title: 'Automated Admin & Team Leader Daily Reports',
+        title: 'Lead Transfer Ownership History',
         detail:
-          'Track calls made, proposals sent, follow-ups cleared, and deals closed per rep in structured daily summaries scoped strictly by hierarchy.',
+          'Whenever an Admin transfers a lead between executives, the complete before-and-after ownership chain and transfer reason stay permanently auditable.',
       },
       {
-        title: 'User Target Management & Revenue Visibility',
+        title: 'Proposal Opens & 1-Click Client Approvals Logged',
         detail:
-          'Set monthly markup goals per sales executive, inspect destination-wise conversion trends, and pinpoint exact lost-lead reasons to sharpen closing rates.',
+          'See client-side events alongside team activity—every /p/[slug] view, revision request, and Quote Approval writes directly into the lead’s unified timeline.',
       },
     ],
-    tags: ['Today / Overdue Queue', 'Daily Reports', 'Target Management', 'Lost-Reason Insights'],
+    tags: ['Immutable Audit Trail', 'Remarks History', 'Lead Transfer Log', 'Client Event Sync'],
+    interactiveWidget: 'activity-log',
+  },
+  {
+    id: 'daily-reports',
+    chapter: '07',
+    shortLabel: 'Daily Reports',
+    badge: 'Admin & Team Leader',
+    title: 'Automated Daily Reports (Company & Team Scope)',
+    summary:
+      'Eliminate end-of-day Excel check-ins and WhatsApp status chases. Admins and Team Leaders get live, role-scoped daily scorecards automatically generated from real CRM activity.',
+    image: assetUrl('images/daily-reports.jpg'),
+    imageAlt:
+      'Executive Daily Reports dashboard with Company Report and Team Report toggle, KPI summary tiles, and per-rep performance breakdown',
+    mockupLabel: 'reports.customiseyourcrm.app/daily',
+    mockupStatus: 'Auto-Compiled · Live',
+    highlights: [
+      {
+        title: 'Admin Company Daily Reports',
+        detail:
+          'Inspect agency-wide daily output across every team and rep: new leads touched, follow-ups completed, proposals dispatched, revisions sent, and deals won.',
+      },
+      {
+        title: 'Strictly Scoped Team Leader Daily Reports',
+        detail:
+          'Team Leaders monitor daily execution exclusively for their assigned team members—spotting stalled enquiries and coaching opportunities before the day ends.',
+      },
+      {
+        title: 'Zero Manual Reporting Overhead',
+        detail:
+          'Every call remark, task completion, quote send, and won markup feeds the Daily Report in real time—giving leadership accurate numbers without slowing down sales.',
+      },
+    ],
+    tags: ['Company Daily Report', 'TL Team Daily Report', 'Rep Scorecards', 'Zero Manual Sheets'],
+    interactiveWidget: 'daily-report',
+  },
+  {
+    id: 'tasks-analytics',
+    chapter: '08',
+    shortLabel: 'Follow-Ups & Targets',
+    badge: 'Disciplined Daily Execution',
+    title: 'Follow-Ups, Lead-Linked Tasks & Target Management',
+    summary:
+      'Keep every travel consultant focused on high-intent callbacks while leadership tracks monthly targets, destination trends, and lost-lead insights.',
+    image: assetUrl('images/hero-showcase.jpg'),
+    imageAlt:
+      'Travel CRM workspace highlighting lead-linked tasks, overdue follow-up alerts, and monthly sales target management',
+    mockupLabel: 'tasks.customiseyourcrm.app/queue',
+    mockupStatus: 'Overdue Alerts Active',
+    highlights: [
+      {
+        title: 'Lead-Linked Follow-Up Queues',
+        detail:
+          'Every call, quote follow-up, and payment milestone links directly to its lead—filtered cleanly across Today, Upcoming, Overdue, and Completed.',
+      },
+      {
+        title: 'Monthly Target Management per Executive',
+        detail:
+          'Set and adjust monthly markup targets per salesperson while live progress rings update automatically whenever leads close Won.',
+      },
+      {
+        title: 'Destination Revenue & Lost-Lead Reason Analytics',
+        detail:
+          'Identify your highest-margin destinations and understand exact lost-lead reasons so your team sharpens pricing and conversion rates every month.',
+      },
+    ],
+    tags: ['Today / Overdue Queue', 'Target Management', 'Destination Revenue', 'Lost-Reason Insights'],
   },
 ]
 
@@ -307,10 +379,10 @@ export const WORKFLOW_STEPS = [
   },
   {
     step: '04',
-    title: 'Track Views & Close',
+    title: 'Track Views, Logs & Close',
     time: '1 click',
     description:
-      'Send the /p/ proposal link or branded A4 PDF on WhatsApp. Watch live opens flip Sent → Viewed and capture 1-click Quote Approvals.',
-    detail: 'Instant CRM approval notification',
+      'Send the /p/ link or A4 PDF on WhatsApp. Every open, approval, remark, and closing feeds your Activity Log & Daily Reports live.',
+    detail: 'Instant CRM approval & Daily Report sync',
   },
 ]

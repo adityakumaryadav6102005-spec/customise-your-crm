@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X, Sparkles } from 'lucide-react'
 import { DemoForm } from './DemoForm'
+import { BrandLogo } from './Navbar'
 
 interface DemoModalProps {
   open: boolean
@@ -46,6 +47,9 @@ export function DemoModal({ open, onClose }: DemoModalProps) {
           >
             <div className="mb-5 flex items-start justify-between gap-4 border-b border-[#E2E8F0] pb-4">
               <div>
+                <div className="mb-3">
+                  <BrandLogo size="sm" />
+                </div>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0052FF]/8 px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-[#0052FF] uppercase">
                   <Sparkles className="h-3 w-3 text-[#D97706]" />
                   Live 1-on-1 Walkthrough
@@ -54,7 +58,7 @@ export function DemoModal({ open, onClose }: DemoModalProps) {
                   id="demo-modal-title"
                   className="mt-2 text-xl font-extrabold tracking-[-0.02em] text-[#0F172A] sm:text-2xl"
                 >
-                  Book Your Customise Your CRM Demo
+                  Book Your Personalized Demo
                 </h2>
               </div>
 

@@ -1,36 +1,30 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Phone, ArrowRight, Menu, X } from 'lucide-react'
-import { CONTACT } from '../config/contact'
+import { CONTACT, assetUrl } from '../config/contact'
 
 interface NavbarProps {
   onOpenDemoModal: () => void
   onSelectAiStudio: () => void
 }
 
-export function BrandLogo({ inverted = false }: { inverted?: boolean }) {
+export function BrandLogo({
+  inverted = false,
+  size = 'md',
+}: {
+  inverted?: boolean
+  size?: 'sm' | 'md' | 'lg'
+}) {
+  const heightClass =
+    size === 'sm' ? 'h-8 sm:h-9' : size === 'lg' ? 'h-12 sm:h-14' : 'h-10 sm:h-11'
+
   return (
-    <a href="#top" className="group inline-flex items-center gap-2.5 focus:outline-none">
-      <span
-        className={`relative flex h-9 w-9 items-center justify-center rounded-xl border transition-transform duration-300 group-hover:scale-[1.03] ${
-          inverted
-            ? 'border-white/15 bg-white/10 shadow-sm'
-            : 'border-[#E2E8F0] bg-[#0F172A] shadow-xs'
-        }`}
-      >
-        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
-          <path
-            d="M5.5 12.25L10.25 7.5H18.5L13.75 12.25L18.5 17H10.25L5.5 12.25Z"
-            fill="#0052FF"
-          />
-          <circle cx="18.25" cy="6.25" r="2.1" fill="#D97706" />
-        </svg>
-      </span>
-      <span className="flex items-baseline gap-1 text-[17px] font-bold tracking-[-0.02em]">
-        <span className={inverted ? 'text-white' : 'text-[#0F172A]'}>{CONTACT.brandPrefix}</span>
-        <span className="text-[#0052FF]">{CONTACT.brandAccent}</span>
-        <span className="ml-0.5 inline-block h-1.5 w-1.5 rounded-full bg-[#D97706]" />
-      </span>
+    <a href="#top" className="group inline-flex items-center focus:outline-none" aria-label="Customise Your CRM Home">
+      <img
+        src={assetUrl(inverted ? 'images/logo-dark.png' : 'images/logo.png')}
+        alt="Customise Your CRM"
+        className={`${heightClass} w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]`}
+      />
     </a>
   )
 }
@@ -63,11 +57,11 @@ export function Navbar({ onOpenDemoModal, onSelectAiStudio }: NavbarProps) {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'border-b border-[#E2E8F0]/90 bg-white/85 shadow-[0_6px_28px_rgba(15,23,42,0.05)] backdrop-blur-xl'
-          : 'border-b border-transparent bg-[#F8F9FA]/75 backdrop-blur-md'
+          ? 'border-b border-[#E2E8F0]/90 bg-white/88 shadow-[0_6px_28px_rgba(15,23,42,0.05)] backdrop-blur-xl'
+          : 'border-b border-transparent bg-[#F8F9FA]/80 backdrop-blur-md'
       }`}
     >
-      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <BrandLogo />
 
         {/* Desktop Nav */}

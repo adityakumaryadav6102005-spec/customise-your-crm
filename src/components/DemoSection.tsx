@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import { Phone, MessageCircle, Mail, ArrowUpRight, ShieldCheck, Sparkles, Clock } from 'lucide-react'
 import { CONTACT } from '../config/contact'
 import { DemoForm } from './DemoForm'
+import { BrandLogo } from './Navbar'
 
 export function DemoSection() {
   return (
@@ -25,6 +26,10 @@ export function DemoSection() {
             transition={{ duration: 0.55 }}
             className="lg:col-span-5"
           >
+            <div className="mb-6">
+              <BrandLogo inverted size="lg" />
+            </div>
+
             <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-[11px] font-bold tracking-[0.14em] text-[#F59E0B] uppercase">
               <Sparkles className="h-3.5 w-3.5" />
               Book Your Private Walkthrough

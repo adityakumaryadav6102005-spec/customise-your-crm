@@ -10,8 +10,10 @@ import {
   ChevronRight,
   CheckCircle2,
   ShieldCheck,
+  Activity,
+  FileBarChart2,
 } from 'lucide-react'
-import { CONTACT } from '../config/contact'
+import { CONTACT, assetUrl } from '../config/contact'
 import { HERO_SLIDES } from '../data/walkthroughData'
 
 const SLIDE_DURATION_MS = 5500
@@ -124,6 +126,14 @@ export function HeroSection() {
               Gemini AI Magic Paste
             </span>
             <span className="inline-flex items-center gap-1.5">
+              <Activity className="h-3.5 w-3.5 text-[#0052FF]" />
+              Full Activity Log &amp; Audit Trail
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <FileBarChart2 className="h-3.5 w-3.5 text-emerald-600" />
+              Automated Daily Reports
+            </span>
+            <span className="inline-flex items-center gap-1.5">
               <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
               Server-Side A4 Luxury PDFs
             </span>
@@ -220,10 +230,17 @@ export function HeroSection() {
           <div className="overflow-hidden rounded-[28px] border border-[#E2E8F0] bg-white shadow-[0_28px_80px_rgba(15,23,42,0.09)]">
             {/* Minimalist Window Chrome */}
             <div className="flex items-center justify-between border-b border-[#E2E8F0] bg-[#F8F9FA]/90 px-5 py-3">
-              <div className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
-                <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
-                <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
+              <div className="flex items-center gap-3">
+                <div className="flex items-center gap-1.5">
+                  <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
+                </div>
+                <img
+                  src={assetUrl('images/logo.png')}
+                  alt="Customise Your CRM"
+                  className="hidden h-5 w-auto object-contain opacity-90 sm:block"
+                />
               </div>
               <div className="flex items-center gap-2 rounded-full border border-[#E2E8F0] bg-white px-3.5 py-1 text-[11px] font-medium text-slate-500">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
@@ -319,7 +336,7 @@ export function HeroSection() {
                     href="#features"
                     className="inline-flex items-center gap-1 text-xs font-semibold text-[#0F172A] transition-colors hover:text-[#0052FF]"
                   >
-                    <span>Explore all 6 modules</span>
+                    <span>Explore all 8 modules</span>
                     <ArrowRight className="h-3.5 w-3.5" />
                   </a>
                 </div>

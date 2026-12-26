@@ -12,6 +12,8 @@ import {
   Wand2,
   Calculator,
   Layers,
+  Activity,
+  FileBarChart2,
 } from 'lucide-react'
 import { FEATURE_MODULES } from '../data/walkthroughData'
 
@@ -30,7 +32,7 @@ function RoleScopePreview() {
       items: [
         'Company KPIs & Monthly Revenue Trends',
         'Team Leaderboard & Destination Revenue',
-        'Lost Lead Reasons & Full Activity Audit Log',
+        'Lost Lead Reasons & Full Activity Log',
         'Company Daily Reports & Lead Transfers',
       ],
     },
@@ -297,6 +299,193 @@ function ProposalTrackerPreview() {
   )
 }
 
+function ActivityLogPreview() {
+  const [filter, setFilter] = useState<'all' | 'transfers' | 'remarks' | 'proposals'>('all')
+
+  const entries = [
+    {
+      type: 'transfers',
+      time: '10:12 AM',
+      actor: 'Admin',
+      badge: 'Lead Transfer',
+      badgeColor: 'bg-[#D97706]/12 text-[#B45309]',
+      text: 'Transferred "Kapoor Europe Family (6N)" from Riya → Kabir (Europe Specialist).',
+    },
+    {
+      type: 'remarks',
+      time: '11:40 AM',
+      actor: 'Kabir (Sales)',
+      badge: 'Remark Logged',
+      badgeColor: 'bg-slate-100 text-slate-700',
+      text: 'Client prefers 5-star Lucerne lake view & direct Swiss flight. Costing updated (+14% markup).',
+    },
+    {
+      type: 'proposals',
+      time: '02:05 PM',
+      actor: 'Client Signal',
+      badge: 'Quote Approved',
+      badgeColor: 'bg-emerald-50 text-emerald-700',
+      text: 'Client approved /p/kapoor-swiss-2026 via floating bar · Stage auto-updated to Won.',
+    },
+  ] as const
+
+  const filtered = filter === 'all' ? entries : entries.filter((e) => e.type === filter)
+
+  return (
+    <div className="mt-6 rounded-2xl border border-[#E2E8F0] bg-[#F8F9FA] p-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-slate-500 uppercase">
+          <Activity className="h-3.5 w-3.5 text-[#0052FF]" />
+          Interactive Activity Log
+        </span>
+        <div className="inline-flex flex-wrap rounded-lg border border-[#E2E8F0] bg-white p-0.5">
+          {(
+            [
+              { id: 'all', label: 'All' },
+              { id: 'transfers', label: 'Transfers' },
+              { id: 'remarks', label: 'Remarks' },
+              { id: 'proposals', label: 'Proposals' },
+            ] as const
+          ).map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setFilter(tab.id)}
+              className={`cursor-pointer rounded-md px-2 py-1 text-[11px] font-semibold transition-colors ${
+                filter === tab.id
+                  ? 'bg-[#0F172A] text-white'
+                  : 'text-slate-600 hover:text-[#0F172A]'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-3 space-y-2">
+        {filtered.map((item) => (
+          <div
+            key={item.time}
+            className="rounded-xl border border-[#E2E8F0] bg-white p-3 text-xs"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${item.badgeColor}`}>
+                  {item.badge}
+                </span>
+                <span className="font-semibold text-[#0F172A]">{item.actor}</span>
+              </div>
+              <span className="tabular text-[10px] font-medium text-slate-400">{item.time}</span>
+            </div>
+            <p className="mt-1.5 leading-relaxed text-slate-600">{item.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function DailyReportPreview() {
+  const [scope, setScope] = useState<'company' | 'team'>('company')
+
+  const data = {
+    company: {
+      title: 'Admin · Company Daily Report (All 12 Reps)',
+      stats: [
+        { label: 'Calls & Remarks', value: '148' },
+        { label: 'Proposals Sent', value: '34' },
+        { label: 'Follow-Ups Cleared', value: '62' },
+        { label: 'Won Markup', value: '₹4.8L' },
+      ],
+    },
+    team: {
+      title: 'Team Leader · Europe Desk Daily Report (4 Reps)',
+      stats: [
+        { label: 'Calls & Remarks', value: '56' },
+        { label: 'Proposals Sent', value: '14' },
+        { label: 'Follow-Ups Cleared', value: '27' },
+        { label: 'Won Markup', value: '₹2.1L' },
+      ],
+    },
+  }
+
+  return (
+    <div className="mt-6 rounded-2xl border border-[#E2E8F0] bg-[#F8F9FA] p-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-slate-500 uppercase">
+          <FileBarChart2 className="h-3.5 w-3.5 text-[#0052FF]" />
+          Daily Report Scope
+        </span>
+        <div className="inline-flex rounded-lg border border-[#E2E8F0] bg-white p-0.5">
+          <button
+            type="button"
+            onClick={() => setScope('company')}
+            className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+              scope === 'company'
+                ? 'bg-[#0F172A] text-white'
+                : 'text-slate-600 hover:text-[#0F172A]'
+            }`}
+          >
+            Company Report
+          </button>
+          <button
+            type="button"
+            onClick={() => setScope('team')}
+            className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+              scope === 'team'
+                ? 'bg-[#0052FF] text-white'
+                : 'text-slate-600 hover:text-[#0F172A]'
+            }`}
+          >
+            Team Report
+          </button>
+        </div>
+      </div>
+
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={scope}
+          initial={{ opacity: 0, y: 5 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -5 }}
+          transition={{ duration: 0.2 }}
+          className="mt-3"
+        >
+          <div className="text-xs font-bold text-[#0F172A]">{data[scope].title}</div>
+          <div className="mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-4">
+            {data[scope].stats.map((s, idx) => (
+              <div
+                key={s.label}
+                className={`rounded-xl border p-2.5 ${
+                  idx === 3
+                    ? 'border-[#0F172A] bg-[#0F172A] text-white'
+                    : 'border-[#E2E8F0] bg-white text-[#0F172A]'
+                }`}
+              >
+                <div
+                  className={`text-[10px] font-medium ${
+                    idx === 3 ? 'text-slate-300' : 'text-slate-500'
+                  }`}
+                >
+                  {s.label}
+                </div>
+                <div
+                  className={`tabular mt-0.5 text-sm font-extrabold ${
+                    idx === 3 ? 'text-[#F59E0B]' : 'text-[#0F172A]'
+                  }`}
+                >
+                  {s.value}
+                </div>
+              </div>
+            ))}
+          </div>
+        </motion.div>
+      </AnimatePresence>
+    </div>
+  )
+}
+
 export function FeatureWalkthrough({
   activeIndex,
   onChangeIndex,
@@ -322,6 +511,8 @@ export function FeatureWalkthrough({
     onChangeIndex((activeIndex + 1) % FEATURE_MODULES.length)
   }
 
+  const totalChapters = String(FEATURE_MODULES.length).padStart(2, '0')
+
   return (
     <section id="features" className="relative border-b border-[#E2E8F0] bg-white py-24 sm:py-32">
       {/* Secondary anchor alias for AI Studio direct scroll */}
@@ -342,8 +533,10 @@ export function FeatureWalkthrough({
               </span>
             </h2>
             <p className="mt-4 text-base leading-relaxed text-slate-600">
-              Step through all 6 core modules below—click any chapter or test the interactive
-              previews inside the walkthrough.
+              Step through all {FEATURE_MODULES.length} core modules below—including the full{' '}
+              <strong className="font-semibold text-[#0F172A]">Activity Log</strong> and automated{' '}
+              <strong className="font-semibold text-[#0F172A]">Daily Reports</strong>—and try the
+              interactive previews inside the walkthrough.
             </p>
           </div>
 
@@ -382,7 +575,7 @@ export function FeatureWalkthrough({
 
         {/* Interactive Chapter Tab Strip */}
         <div
-          className="mt-10 flex gap-2 overflow-x-auto pb-2"
+          className="mt-10 flex flex-wrap gap-2"
           role="tablist"
           aria-label="CRM Feature Chapters"
         >
@@ -395,20 +588,20 @@ export function FeatureWalkthrough({
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => onChangeIndex(idx)}
-                className={`relative flex shrink-0 cursor-pointer items-center gap-2.5 rounded-2xl border px-4 py-3 text-left transition-all duration-200 ${
+                className={`relative flex shrink-0 cursor-pointer items-center gap-2 rounded-2xl border px-3.5 py-2.5 text-left transition-all duration-200 ${
                   isActive
                     ? 'border-[#0F172A] bg-[#0F172A] text-white shadow-[0_10px_24px_rgba(15,23,42,0.14)]'
                     : 'border-[#E2E8F0] bg-[#F8F9FA] text-slate-600 hover:border-slate-300 hover:bg-white hover:text-[#0F172A]'
                 }`}
               >
                 <span
-                  className={`tabular text-xs font-bold ${
+                  className={`tabular text-[11px] font-bold ${
                     isActive ? 'text-[#D97706]' : 'text-slate-400'
                   }`}
                 >
                   {mod.chapter}
                 </span>
-                <span className="text-xs font-semibold sm:text-sm">{mod.shortLabel}</span>
+                <span className="text-xs font-semibold sm:text-[13px]">{mod.shortLabel}</span>
               </button>
             )
           })}
@@ -428,7 +621,7 @@ export function FeatureWalkthrough({
               >
                 <div className="flex items-center gap-2.5">
                   <span className="tabular rounded-lg bg-[#0F172A] px-2.5 py-1 text-xs font-bold text-white">
-                    {activeModule.chapter} / 06
+                    {activeModule.chapter} / {totalChapters}
                   </span>
                   <span className="rounded-full border border-[#D97706]/30 bg-[#D97706]/8 px-3 py-1 text-[11px] font-bold tracking-wide text-[#B45309] uppercase">
                     {activeModule.badge}
@@ -472,6 +665,8 @@ export function FeatureWalkthrough({
                 {activeModule.interactiveWidget === 'proposal-tracker' && (
                   <ProposalTrackerPreview />
                 )}
+                {activeModule.interactiveWidget === 'activity-log' && <ActivityLogPreview />}
+                {activeModule.interactiveWidget === 'daily-report' && <DailyReportPreview />}
               </motion.div>
             </AnimatePresence>
           </div>
